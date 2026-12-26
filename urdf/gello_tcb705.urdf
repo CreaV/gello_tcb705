@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Zero-Offset S-R-S GELLO Leader Arm URDF for TLIBOT TCB705 (7-DoF)
+  Kinematic parity: 1:1 joint names, axes, zero-pose (门形), and joint limits with tcb705.urdf.
+  Scale: 0.6527x (1 : 1.532) | UpperArm=176.10 mm, Forearm=150.00 mm, Wrist(horn)=59.50 mm | Offsets=0.00 mm
+  Orange parts = custom TCB705 zero-offset S-R-S links (05, 06, 08)
+  Light grey parts = reused Franka FR3 GELLO parts
+  Dark charcoal = DYNAMIXEL XL330 servos
+-->
+<robot name="gello_tcb705">
+
+  <material name="fr3_grey">
+    <color rgba="0.76 0.78 0.81 1.0"/>
+  </material>
+  <material name="fr3_dark_grey">
+    <color rgba="0.52 0.56 0.60 1.0"/>
+  </material>
+  <material name="tcb705_custom_orange">
+    <color rgba="0.90 0.48 0.14 1.0"/>
+  </material>
+  <material name="dynamixel_charcoal">
+    <color rgba="0.16 0.19 0.23 1.0"/>
+  </material>
+  <material name="dynamixel_horn">
+    <color rgba="0.28 0.32 0.37 1.0"/>
+  </material>
+
+  <!-- ==================== BASE LINK (J0: Table Mount + J1 Motor + Dual 6903 Bearing) ==================== -->
+  <link name="base_link">
+    <visual name="table_base_mount">
+      <origin xyz="0.155000 0.072650 -0.000000" rpy="1.570796 -0.000000 -1.570796"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/00_TABLE_BASE_MOUNT_SINGLE.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="fr3_dark_grey"/>
+    </visual>
+    <visual name="base_housing">
+      <origin xyz="-0.027500 0.012400 0.058960" rpy="3.141593 -0.000000 0.000000"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/01_BASE.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="fr3_grey"/>
+    </visual>
+    <visual name="j1_motor_body">
+      <origin xyz="0.000000 -0.007500 0.054160" rpy="0.000000 -0.000000 0.000000"/>
+      <geometry><box size="0.020 0.034 0.023"/></geometry>
+      <material name="dynamixel_charcoal"/>
+    </visual>
+    <visual name="j1_motor_horn">
+      <origin xyz="0.000000 0.000000 0.067160" rpy="0.000000 -0.000000 0.000000"/>
+      <geometry><cylinder radius="0.008" length="0.003"/></geometry>
+      <material name="dynamixel_horn"/>
+    </visual>
+    <visual name="base_bearing">
+      <origin xyz="-0.030500 -0.018000 0.128960" rpy="-1.570796 -0.000000 0.000000"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/02_BASE_BEARING.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="fr3_grey"/>
+    </visual>
+  </link>
+
+  <!-- ==================== JOINT 1 (Base Yaw, Z-axis) ==================== -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0.0 0.0 0.12866" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1226" upper="3.1226" effort="0.52" velocity="6.0"/>
+  </joint>
+
+  <link name="link1">
+    <visual name="j1_shaft">
+      <origin xyz="-0.008350 0.008350 -0.060000" rpy="1.570796 -0.000000 0.000000"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/11_MOTOR_SHAFT_UNIVERSAL_x3.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="fr3_dark_grey"/>
+    </visual>
+    <visual name="a12_connector">
+      <origin xyz="-0.014000 -0.026500 0.049500" rpy="-1.570796 -0.000000 0.000000"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/03_A12_CONNECTOR.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="fr3_grey"/>
+    </visual>
+    <visual name="j2_motor_body">
+      <origin xyz="0.000000 0.000000 0.060500" rpy="1.570796 -0.000000 0.000000"/>
+      <geometry><box size="0.020 0.034 0.023"/></geometry>
+      <material name="dynamixel_charcoal"/>
+    </visual>
+    <visual name="j2_motor_horn">
+      <origin xyz="0.000000 -0.013000 0.068000" rpy="1.570796 -0.000000 0.000000"/>
+      <geometry><cylinder radius="0.008" length="0.003"/></geometry>
+      <material name="dynamixel_horn"/>
+    </visual>
+    <visual name="j2_fpx_fpx">
+      <origin xyz="0.000000 0.013000 0.068000" rpy="1.570796 -0.000000 0.000000"/>
+      <geometry><cylinder radius="0.008" length="0.003"/></geometry>
+      <material name="dynamixel_horn"/>
+    </visual>
+  </link>
+
+  <!-- ==================== JOINT 2 (Shoulder Pitch, Y-axis) ==================== -->
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0.0 0.0 0.06800" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.3550" upper="2.3550" effort="0.52" velocity="6.0"/>
+  </joint>
+
+  <link name="link2">
+    <visual name="a23_motor_flange">
+      <origin xyz="0.012110 -0.032800 -0.009160" rpy="0.000000 -0.000000 1.570796"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/04_A23_MOTOR_FLANGE.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="fr3_grey"/>
+    </visual>
+    <visual name="j3_motor_body">
+      <origin xyz="0.000000 -0.007500 0.031550" rpy="0.000000 -0.000000 0.000000"/>
+      <geometry><box size="0.020 0.034 0.023"/></geometry>
+      <material name="dynamixel_charcoal"/>
+    </visual>
+    <visual name="j3_motor_horn">
+      <origin xyz="0.000000 0.000000 0.044550" rpy="0.000000 -0.000000 0.000000"/>
+      <geometry><cylinder radius="0.008" length="0.003"/></geometry>
+      <material name="dynamixel_horn"/>
+    </visual>
+    <visual name="j3_bearing_housing">
+      <origin xyz="-0.018000 0.017000 0.015050" rpy="1.570796 -0.000000 0.000000"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/12_BEARING_UNIVERSAL_x2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="fr3_grey"/>
+    </visual>
+  </link>
+
+  <!-- ==================== JOINT 3 (Upper Arm Roll, Z-axis) ==================== -->
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin xyz="0.0 0.0 0.09605" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1226" upper="3.1226" effort="0.52" velocity="6.0"/>
+  </joint>
+
+  <link name="link3">
+    <visual name="j3_shaft">
+      <origin xyz="-0.008350 0.008350 -0.050000" rpy="1.570796 -0.000000 0.000000"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/11_MOTOR_SHAFT_UNIVERSAL_x3.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="fr3_dark_grey"/>
+    </visual>
+    <visual name="tcb705_a34_link">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 -0.000000 0.000000"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/05_TCB705_A34_LINK.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="tcb705_custom_orange"/>
+    </visual>
+    <visual name="j4_motor_body">
+      <origin xyz="0.000000 0.000000 0.072550" rpy="1.570796 -0.000000 0.000000"/>
+      <geometry><box size="0.020 0.034 0.023"/></geometry>
+      <material name="dynamixel_charcoal"/>
+    </visual>
+    <visual name="j4_motor_horn">
+      <origin xyz="0.000000 -0.013000 0.080050" rpy="1.570796 -0.000000 0.000000"/>
+      <geometry><cylinder radius="0.008" length="0.003"/></geometry>
+      <material name="dynamixel_horn"/>
+    </visual>
+    <visual name="j4_fpx_fpx">
+      <origin xyz="0.000000 0.013000 0.080050" rpy="1.570796 -0.000000 0.000000"/>
+      <geometry><cylinder radius="0.008" length="0.003"/></geometry>
+      <material name="dynamixel_horn"/>
+    </visual>
+  </link>
+
+  <!-- ==================== JOINT 4 (Elbow Pitch, Y-axis | Zero Pose = +90° Forward) ==================== -->
+  <joint name="joint4" type="revolute">
+    <parent link="link3"/>
+    <child link="link4"/>
+    <origin xyz="0.0 0.0 0.08005" rpy="0.0 1.570796326795 0.0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-4.0666" upper="0.9250" effort="0.52" velocity="6.0"/>
+  </joint>
+
+  <link name="link4">
+    <visual name="tcb705_a45_link">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 -0.000000 0.000000"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/06_TCB705_A45_LINK.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="tcb705_custom_orange"/>
+    </visual>
+    <visual name="j5_shaft">
+      <origin xyz="-0.008350 -0.008350 0.094500" rpy="-1.570796 -0.000000 0.000000"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/11_MOTOR_SHAFT_UNIVERSAL_x3.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="fr3_dark_grey"/>
+    </visual>
+  </link>
+
+  <!-- ==================== JOINT 5 (Forearm Roll, Z-axis -> World +X at Zero Pose) ==================== -->
+  <joint name="joint5" type="revolute">
+    <parent link="link4"/>
+    <child link="link5"/>
+    <origin xyz="0.0 0.0 0.09450" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1226" upper="3.1226" effort="0.52" velocity="6.0"/>
+  </joint>
+
+  <link name="link5">
+    <visual name="j5_motor_body">
+      <origin xyz="0.000000 0.007500 0.014500" rpy="3.141593 -0.000000 0.000000"/>
+      <geometry><box size="0.020 0.034 0.023"/></geometry>
+      <material name="dynamixel_charcoal"/>
+    </visual>
+    <visual name="j5_motor_horn">
+      <origin xyz="0.000000 -0.000000 0.001500" rpy="3.141593 -0.000000 0.000000"/>
+      <geometry><cylinder radius="0.008" length="0.003"/></geometry>
+      <material name="dynamixel_horn"/>
+    </visual>
+    <visual name="j5_bearing_housing">
+      <origin xyz="-0.018000 -0.017000 0.031000" rpy="-1.570796 -0.000000 0.000000"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/12_BEARING_UNIVERSAL_x2.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="fr3_grey"/>
+    </visual>
+    <visual name="a56_motor_flange">
+      <origin xyz="-0.012000 -0.026500 0.026000" rpy="1.570796 0.000000 1.570796"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/07_A56_MOTOR_FLANGE.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="fr3_grey"/>
+    </visual>
+    <visual name="j6_motor_body">
+      <origin xyz="0.000000 0.000000 0.048000" rpy="1.570796 -0.000000 0.000000"/>
+      <geometry><box size="0.020 0.034 0.023"/></geometry>
+      <material name="dynamixel_charcoal"/>
+    </visual>
+    <visual name="j6_motor_horn">
+      <origin xyz="0.000000 -0.013000 0.055500" rpy="1.570796 -0.000000 0.000000"/>
+      <geometry><cylinder radius="0.008" length="0.003"/></geometry>
+      <material name="dynamixel_horn"/>
+    </visual>
+    <visual name="j6_fpx_fpx">
+      <origin xyz="0.000000 0.013000 0.055500" rpy="1.570796 -0.000000 0.000000"/>
+      <geometry><cylinder radius="0.008" length="0.003"/></geometry>
+      <material name="dynamixel_horn"/>
+    </visual>
+  </link>
+
+  <!-- ==================== JOINT 6 (Wrist Pitch, Y-axis | Zero Pose = +90° Downward) ==================== -->
+  <joint name="joint6" type="revolute">
+    <parent link="link5"/>
+    <child link="link6"/>
+    <origin xyz="0.0 0.0 0.05550" rpy="0.0 1.570796326795 0.0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.8921" upper="0.7505" effort="0.52" velocity="6.0"/>
+  </joint>
+
+  <link name="link6">
+    <visual name="tcb705_a67_connector">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 -0.000000 0.000000"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/08_TCB705_A67_CONNECTOR.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="tcb705_custom_orange"/>
+    </visual>
+    <visual name="j7_motor_body">
+      <origin xyz="0.000000 -0.007500 0.045000" rpy="0.000000 -0.000000 0.000000"/>
+      <geometry><box size="0.020 0.034 0.023"/></geometry>
+      <material name="dynamixel_charcoal"/>
+    </visual>
+    <visual name="j7_motor_horn">
+      <origin xyz="0.000000 0.000000 0.058000" rpy="0.000000 -0.000000 0.000000"/>
+      <geometry><cylinder radius="0.008" length="0.003"/></geometry>
+      <material name="dynamixel_horn"/>
+    </visual>
+  </link>
+
+  <!-- ==================== JOINT 7 (Flange Roll, Z-axis -> World -Z at Zero Pose) ==================== -->
+  <joint name="joint7" type="revolute">
+    <parent link="link6"/>
+    <child link="link7"/>
+    <origin xyz="0.0 0.0 0.05950" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1226" upper="3.1226" effort="0.52" velocity="6.0"/>
+  </joint>
+
+  <link name="link7">
+    <visual name="trigger_body">
+      <origin xyz="-0.023500 -0.030000 0.127340" rpy="-1.570796 -0.000000 0.000000"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/20_TRIGGER_BODY.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="fr3_grey"/>
+    </visual>
+    <visual name="gripper_motor_body">
+      <origin xyz="-0.002100 -0.012000 0.020200" rpy="-3.141593 -1.570796 0.000000"/>
+      <geometry><box size="0.020 0.034 0.023"/></geometry>
+      <material name="dynamixel_charcoal"/>
+    </visual>
+    <visual name="gripper_motor_horn">
+      <origin xyz="0.010900 -0.019500 0.020200" rpy="-3.141593 -1.570796 0.000000"/>
+      <geometry><cylinder radius="0.008" length="0.003"/></geometry>
+      <material name="dynamixel_horn"/>
+    </visual>
+  </link>
+
+  <!-- ==================== GRIPPER TRIGGER JOINT ==================== -->
+  <joint name="gripper_joint" type="revolute">
+    <parent link="link7"/>
+    <child link="gripper_finger"/>
+    <origin xyz="0.011500 -0.019500 0.020200" rpy="0.0 0.0 0.0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.70" upper="0.0" effort="0.25" velocity="6.0"/>
+  </joint>
+
+  <link name="gripper_finger">
+    <visual name="trigger_finger">
+      <origin xyz="-0.035010 -0.033620 0.028090" rpy="-1.570796 -0.000000 0.000000"/>
+      <geometry>
+        <mesh filename="package://gello_tcb705/stl/21_TRIGGER_FINGER.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="tcb705_custom_orange"/>
+    </visual>
+  </link>
+
+</robot>
